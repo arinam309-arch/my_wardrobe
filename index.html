@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f1e9" />
+  <title>Мой гардероб — больше образов из того, что уже есть</title>
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --paper: #fffdf9;
+      --paper-2: #f4ede3;
+      --ink: #33251e;
+      --muted: #827369;
+      --line: #e8ddd0;
+      --brown: #86583f;
+      --brown-dark: #65412e;
+      --sage: #dfe5d3;
+      --sage-dark: #6d7958;
+      --pink: #f3dfda;
+      --peach: #f3e4cf;
+      --lavender: #e9e3ed;
+      --shadow: 0 14px 36px rgba(79, 53, 36, .07);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 0% 12%, rgba(233, 217, 200, .42), transparent 25rem),
+        radial-gradient(circle at 100% 80%, rgba(223, 229, 211, .45), transparent 25rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .shell { max-width: 1360px; margin: 0 auto; padding: 0 28px 56px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 22px;
+      padding: 22px 0 18px; border-bottom: 1px solid rgba(134, 88, 63, .16);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 230px; }
+    .brand-mark {
+      width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px;
+      color: #fffaf3; background: var(--brown); font-family: Georgia, serif; font-size: 22px; letter-spacing: -2px;
+      box-shadow: 0 7px 16px rgba(101,65,46,.18);
+    }
+    .brand-name { font-family: Georgia, "Times New Roman", serif; font-size: 23px; line-height: 1.05; letter-spacing: -.5px; }
+    .brand-tag { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; }
+    .nav { display: flex; gap: 7px; padding: 5px; background: rgba(255,253,249,.7); border: 1px solid var(--line); border-radius: 999px; }
+    .nav button {
+      color: var(--muted); border: 0; background: transparent; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 650; transition: .2s ease;
+    }
+    .nav button:hover { color: var(--brown-dark); background: #f5eee5; }
+    .nav button.active { color: #fffaf3; background: var(--brown); box-shadow: 0 4px 10px rgba(101,65,46,.15); }
+    .top-actions { display: flex; gap: 9px; align-items: center; }
+    .icon-button { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--brown); font-size: 17px; }
+    .hero {
+      position: relative; overflow: hidden; display: grid; grid-template-columns: 1.35fr .65fr; gap: 24px;
+      padding: 34px 38px; margin: 26px 0 22px; border-radius: 30px;
+      background: linear-gradient(110deg, #f1e5d8 0%, #fbf3eb 52%, #e8eadc 100%);
+      border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow);
+    }
+    .hero:after { content: "✳"; position: absolute; right: 33%; top: -40px; font-size: 155px; color: rgba(134,88,63,.055); transform: rotate(12deg); }
+    .eyebrow { color: var(--brown); text-transform: uppercase; font-size: 11px; font-weight: 750; letter-spacing: 2.2px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(36px, 4vw, 58px); letter-spacing: -1.7px; line-height: 1.02; margin: 12px 0 14px; max-width: 690px; }
+    .hero-copy { max-width: 620px; color: #6e5d50; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+    .btn {
+      border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 700; font-size: 13px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 7px 15px rgba(74,49,33,.12); }
+    .btn-primary { color: #fffaf4; background: var(--brown); }
+    .btn-secondary { color: var(--brown-dark); background: rgba(255,253,249,.85); border: 1px solid #dfcfc0; }
+    .btn-soft { color: var(--brown-dark); background: var(--sage); }
+    .btn-danger { color: #985b50; background: #f7e8e4; }
+    .hero-art { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; min-height: 175px; }
+    .wardrobe-illustration { width: min(100%, 300px); height: 200px; position: relative; }
+    .wardrobe-frame { position: absolute; width: 220px; height: 165px; left: 36px; top: 20px; border: 4px solid rgba(126,91,67,.45); border-radius: 14px 14px 7px 7px; background: rgba(255,253,249,.63); box-shadow: 0 12px 28px rgba(80,54,38,.09); }
+    .wardrobe-frame:before { content: ""; position: absolute; top: 16px; left: 14px; right: 14px; height: 2px; background: #b89c82; }
+    .hanger { position: absolute; width: 68px; height: 100px; top: 43px; border: 3px solid #a87f61; border-top: 0; border-radius: 9px 9px 22px 22px; clip-path: polygon(50% 0, 60% 10%, 100% 30%, 100% 39%, 50% 24%, 0 39%, 0 30%, 40% 10%); }
+    .hanger.one { left: 66px; background: #dfe5d3; }
+    .hanger.two { left: 132px; top: 52px; background: #ead4c6; transform: scale(.92); }
+    .hanger.three { left: 194px; top: 37px; background: #d6c2ab; transform: scale(1.02); }
+    .hero-label { position: absolute; bottom: 1px; right: 8px; padding: 9px 14px; border-radius: 13px; background: #fffaf3; border: 1px solid #ebded0; color: var(--brown); font-family: Georgia, serif; font-style: italic; box-shadow: var(--shadow); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin: 18px 0 24px; }
+    .stat { border: 1px solid var(--line); border-radius: 18px; padding: 15px 18px; background: rgba(255,253,249,.82); box-shadow: 0 5px 16px rgba(79,53,36,.035); }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; }
+    .stat-value { font-family: Georgia, serif; font-size: 29px; color: var(--brown-dark); margin-top: 3px; }
+    .stat-icon { font-size: 18px; opacity: .8; }
+    .section { display: none; animation: appear .24s ease; }
+    .section.active { display: block; }
+    @keyframes appear { from { opacity: .4; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin: 28px 0 17px; }
+    .section-head h2 { font-family: Georgia, serif; font-weight: 500; font-size: 33px; margin: 0; letter-spacing: -.6px; }
+    .section-head p { color: var(--muted); margin: 5px 0 0; font-size: 13px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .field, .select, .textarea {
+      width: 100%; color: var(--ink); background: #fffdf9; border: 1px solid #e4d7c9; border-radius: 13px;
+      padding: 11px 13px; outline: none; transition: border .15s, box-shadow .15s;
+    }
+    .field:focus, .select:focus, .textarea:focus { border-color: #b38a6b; box-shadow: 0 0 0 3px rgba(179,138,107,.13); }
+    .toolbar .field { width: min(260px, 100%); }
+    .toolbar .select { width: 175px; }
+    .panel { background: rgba(255,253,249,.9); border: 1px solid var(--line); border-radius: var(--radius); padding: 21px; box-shadow: 0 8px 24px rgba(79,53,36,.045); }
+    .wardrobe-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+    .item-card { overflow: hidden; border: 1px solid #e9ded2; border-radius: 18px; background: #fffdf9; position: relative; transition: .2s ease; }
+    .item-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .item-photo { height: 180px; display: grid; place-items: center; background: linear-gradient(145deg, #f4e9dc, #e8eadf); overflow: hidden; position: relative; }
+    .item-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .item-placeholder { font-size: 61px; filter: drop-shadow(0 7px 7px rgba(65,44,31,.1)); }
+    .item-category { position: absolute; left: 10px; top: 10px; background: rgba(255,253,249,.9); border: 1px solid rgba(255,255,255,.8); padding: 5px 9px; border-radius: 99px; font-size: 10px; color: var(--brown-dark); font-weight: 700; }
+    .delete-item { position: absolute; right: 9px; top: 9px; width: 29px; height: 29px; border: 0; border-radius: 50%; background: rgba(255,253,249,.93); color: #9c6558; font-size: 16px; }
+    .item-info { padding: 12px 13px 14px; }
+    .item-name { font-weight: 750; font-size: 14px; }
+    .item-meta { display: flex; gap: 6px; flex-wrap: wrap; color: var(--muted); font-size: 11px; margin-top: 7px; }
+    .tag { background: #f4eee6; border-radius: 99px; padding: 4px 8px; }
+    .empty { text-align: center; padding: 55px 20px; color: var(--muted); }
+    .empty-art { font-size: 47px; margin-bottom: 8px; }
+    .empty h3 { color: var(--ink); font-family: Georgia, serif; font-weight: 500; font-size: 24px; margin: 6px 0; }
+    .empty p { max-width: 450px; margin: 7px auto 16px; font-size: 13px; }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: 17px; align-items: start; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { color: #6e5c4e; font-size: 12px; font-weight: 700; }
+    .hint { color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .outfit-stage { min-height: 250px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(135deg, #f5e9dd, #e9ecdf); padding: 17px; }
+    .outfit-items { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .outfit-piece { background: rgba(255,253,249,.85); border: 1px solid rgba(255,255,255,.9); border-radius: 15px; padding: 12px 8px; text-align: center; min-height: 125px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; }
+    .outfit-piece .emoji { font-size: 34px; }
+    .outfit-piece strong { font-size: 11px; }
+    .outfit-piece small { font-size: 10px; color: var(--muted); }
+    .outfit-piece.missing { border-style: dashed; color: #9a8b7e; background: rgba(255,253,249,.45); }
+    .saved-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .saved-look { border: 1px solid var(--line); border-radius: 15px; padding: 13px; background: #fffdf9; }
+    .saved-look h4 { margin: 0 0 8px; font-size: 13px; }
+    .saved-look p { margin: 0; color: var(--muted); font-size: 11px; }
+    .saved-look .small-btn { margin-top: 10px; }
+    .compat-result { margin-top: 15px; padding: 18px; border-radius: 17px; background: #eef0e5; border: 1px solid #dfe4d2; display: none; }
+    .compat-result.show { display: block; }
+    .compat-score { font-family: Georgia, serif; font-size: 34px; color: var(--sage-dark); }
+    .match-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-top: 12px; }
+    .match-row { display: flex; align-items: center; gap: 9px; padding: 9px; border-radius: 12px; background: rgba(255,255,255,.65); font-size: 12px; }
+    .match-row span { font-size: 20px; }
+    .planner-list { display: grid; gap: 9px; }
+    .plan-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #fffdf9; }
+    .plan-date { min-width: 100px; color: var(--brown); font-weight: 800; font-size: 12px; }
+    .plan-name { flex: 1; font-size: 13px; }
+    .small-btn { border: 1px solid var(--line); color: var(--brown); background: #fffdf9; border-radius: 99px; padding: 7px 11px; font-size: 11px; font-weight: 700; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(48,34,26,.42); z-index: 20; padding: 20px; align-items: center; justify-content: center; }
+    .modal-backdrop.show { display: flex; }
+    .modal { width: min(560px, 100%); max-height: 92vh; overflow-y: auto; padding: 25px; border-radius: 24px; background: var(--paper); box-shadow: 0 20px 70px rgba(0,0,0,.2); }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 18px; }
+    .modal-head h3 { margin: 0; font-family: Georgia, serif; font-size: 27px; font-weight: 500; }
+    .close-modal { border: 0; background: #f3ece4; color: var(--brown); width: 34px; height: 34px; border-radius: 50%; font-size: 19px; }
+    .file-box { border: 1px dashed #cdb9a5; border-radius: 14px; padding: 14px; background: #fbf6ef; }
+    .file-box input { width: 100%; font-size: 12px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 50; background: #3e3027; color: white; border-radius: 99px; padding: 12px 18px; box-shadow: var(--shadow); font-size: 13px; transition: .25s ease; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .footer { margin-top: 35px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; }
+    .footer strong { color: var(--brown); font-family: Georgia, serif; font-size: 15px; font-weight: 500; }
+    .hidden { display: none !important; }
+    @media (max-width: 1050px) {
+      .topbar { flex-wrap: wrap; }
+      .nav { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; }
+      .nav button { white-space: nowrap; }
+      .hero { grid-template-columns: 1fr .6fr; }
+      .wardrobe-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    }
+    @media (max-width: 760px) {
+      .shell { padding: 0 15px 35px; }
+      .topbar { padding-top: 15px; }
+      .brand { min-width: auto; }
+      .brand-name { font-size: 20px; }
+      .top-actions { margin-left: auto; }
+      .hero { grid-template-columns: 1fr; padding: 25px 22px; }
+      .hero-art { min-height: 145px; }
+      .wardrobe-illustration { transform: scale(.8); margin: -15px 0; }
+      .stats { grid-template-columns: repeat(2,1fr); gap: 9px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .wardrobe-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+      .item-photo { height: 145px; }
+      .two-col { grid-template-columns: 1fr; }
+      .saved-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .toolbar { width: 100%; }
+      .toolbar .field, .toolbar .select { flex: 1; min-width: 130px; }
+      .footer { flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .nav button { padding: 9px 12px; font-size: 12px; }
+      .wardrobe-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: auto; }
+      .match-list { grid-template-columns: 1fr; }
+      .outfit-items { grid-template-columns: repeat(2,1fr); }
+      .outfit-piece:last-child { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">МГ</div>
+        <div>
+          <div class="brand-name">Мой гардероб</div>
+          <div class="brand-tag">меньше покупок · больше образов</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Главная навигация">
+        <button class="active" data-tab="wardrobe">Мои вещи</button>
+        <button data-tab="outfits">Образы</button>
+        <button data-tab="purchase">Новая покупка</button>
+        <button data-tab="planner">Планирование</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="demoButton" title="Загрузить пример гардероба" aria-label="Загрузить пример гардероба">✦</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Твой персональный помощник по стилю</div>
+        <h1>Найди новый образ<br>в своём гардеробе.</h1>
+        <p class="hero-copy">Собери цифровую коллекцию одежды, сочетай привычные вещи по-новому и проверяй покупки до того, как они окажутся в шкафу.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroAdd">＋ Добавить вещь</button>
+          <button class="btn btn-secondary" id="heroOutfit">Собрать образ ↗</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="wardrobe-illustration">
+          <div class="wardrobe-frame"></div>
+          <div class="hanger one"></div><div class="hanger two"></div><div class="hanger three"></div>
+          <div class="hero-label">одна вещь — много сочетаний</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Статистика гардероба">
+      <div class="stat"><div class="stat-top">Вещей в каталоге <span class="stat-icon">♧</span></div><div class="stat-value" id="statItems">0</div></div>
+      <div class="stat"><div class="stat-top">Сохранённых образов <span class="stat-icon">♡</span></div><div class="stat-value" id="statLooks">0</div></div>
+      <div class="stat"><div class="stat-top">Категорий заполнено <span class="stat-icon">▦</span></div><div class="stat-value" id="statCategories">0 / 6</div></div>
+      <div class="stat"><div class="stat-top">Планов на неделю <span class="stat-icon">▤</span></div><div class="stat-value" id="statPlans">0</div></div>
+    </section>
+
+    <main>
+      <!-- WARDROBE -->
+      <section class="section active" id="wardrobeSection">
+        <div class="section-head">
+          <div><h2>Мои вещи</h2><p>Добавляй одежду, обувь и аксессуары в свою цифровую коллекцию.</p></div>
+          <div class="toolbar">
+            <input class="field" id="searchItems" type="search" placeholder="Найти вещь..." aria-label="Поиск по гардеробу">
+            <select class="select" id="filterCategory" aria-label="Фильтр по категории">
+              <option value="all">Все категории</option>
+              <option>Верх</option><option>Низ</option><option>Платье</option><option>Верхняя одежда</option><option>Обувь</option><option>Аксессуары</option>
+            </select>
+            <button class="btn btn-primary" id="addItemButton">＋ Добавить</button>
+          </div>
+        </div>
+        <div id="wardrobeContent"></div>
+      </section>
+
+      <!-- OUTFITS -->
+      <section class="section" id="outfitsSection">
+        <div class="section-head">
+          <div><h2>Конструктор образов</h2><p>Собирай новые комплекты из того, что уже есть в шкафу.</p></div>
+          <button class="btn btn-secondary" id="generateOutfitTop">⟳ Новый вариант</button>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="occasion">Для какого случая?</label>
+                <select class="select" id="occasion"><option>На каждый день</option><option>Учёба / работа</option><option>Прогулка</option><option>Встреча</option><option>Особый случай</option></select>
+              </div>
+              <div class="form-group">
+                <label for="stylePreference">Настроение образа</label>
+                <select class="select" id="stylePreference"><option>На твой выбор</option><option>Базовый</option><option>Уютный</option><option>Более нарядный</option></select>
+              </div>
+            </div>
+            <div class="outfit-stage" style="margin-top:16px" id="outfitStage">
+              <div class="empty"><div class="empty-art">✧</div><h3>Пора собрать образ</h3><p>Нажми «Подобрать сочетание», и помощник выберет вещи из твоего каталога.</p><button class="btn btn-primary" id="generateOutfitEmpty">Подобрать сочетание</button></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap">
+              <span class="hint" id="outfitHint">Подбор работает на основе категорий и имеющихся вещей.</span>
+              <button class="btn btn-soft" id="saveOutfitButton" disabled>♡ Сохранить образ</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Твоя подборка</div>
+            <h3 style="font-family:Georgia,serif;font-weight:500;font-size:25px;margin:6px 0 14px">Сохранённые образы</h3>
+            <div id="savedOutfits"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PURCHASE CHECK -->
+      <section class="section" id="purchaseSection">
+        <div class="section-head"><div><h2>Проверка новой покупки</h2><p>Узнай, с какими вещами из твоего гардероба сможет сочетаться новое приобретение.</p></div></div>
+        <div class="two-col">
+          <form class="panel" id="purchaseForm">
+            <div class="eyebrow">Перед тем как купить</div>
+            <h3 style="font-family:Georgia,serif;font-weight:500;font-size:25px;margin:6px 0 18px">Добавь параметры вещи</h3>
+            <div class="form-grid">
+              <div class="form-group full"><label for="purchaseName">Название вещи</label><input class="field" id="purchaseName" required placeholder="Например, бежевый жакет"></div>
+              <div class="form-group"><label for="purchaseCategory">Категория</label><select class="select" id="purchaseCategory"><option>Верх</option><option>Низ</option><option>Платье</option><option>Верхняя одежда</option><option>Обувь</option><option>Аксессуары</option></select></div>
+              <div class="form-group"><label for="purchaseColor">Цвет</label><select class="select" id="purchaseColor"><option value="Бежевый">Бежевый</option><option value="Белый">Белый</option><option value="Чёрный">Чёрный</option><option value="Серый">Серый</option><option value="Коричневый">Коричневый</option><option value="Синий">Синий</option><option value="Зелёный">Зелёный</option><option value="Розовый">Розовый</option><option value="Красный">Красный</option><option value="Другой">Другой</option></select></div>
+              <div class="form-group"><label for="purchaseSeason">Сезон</label><select class="select" id="purchaseSeason"><option>Всесезонная</option><option>Весна</option><option>Лето</option><option>Осень</option><option>Зима</option></select></div>
+              <div class="form-group"><label for="purchasePrice">Цена, ₽ (необязательно)</label><input class="field" id="purchasePrice" type="number" min="0" placeholder="Например, 4500"></div>
+              <div class="form-group full"><button class="btn btn-primary" type="submit">Проверить сочетаемость ↗</button></div>
+            </div>
+          </form>
+          <div class="panel">
+            <div class="eyebrow">Анализ сочетаний</div>
+            <h3 style="font-family:Georgia,serif;font-weight:500;font-size:25px;margin:6px 0 8px">Насколько вещь впишется?</h3>
+            <p class="hint" style="font-size:12px;line-height:1.6">Сервис сопоставит категорию, сезон и цвет с вещами в каталоге и покажет возможные пары. Это предварительная подсказка для выбора, а не оценка качества или посадки вещи.</p>
+            <div class="compat-result" id="compatResult"></div>
+            <div class="empty" id="compatPlaceholder"><div class="empty-art">♡</div><h3>Проверка начнётся здесь</h3><p>Заполни параметры новой вещи, чтобы увидеть возможные сочетания с твоим гардеробом.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANNER -->
+      <section class="section" id="plannerSection">
+        <div class="section-head"><div><h2>Планирование образов</h2><p>Сохраняй комплекты и заранее планируй, что надеть в разные дни.</p></div></div>
+        <div class="two-col">
+          <form class="panel" id="plannerForm">
+            <div class="eyebrow">План на день</div>
+            <h3 style="font-family:Georgia,serif;font-weight:500;font-size:25px;margin:6px 0 18px">Добавить образ в план</h3>
+            <div class="form-grid">
+              <div class="form-group"><label for="planDate">Дата</label><input class="field" type="date" id="planDate" required></div>
+              <div class="form-group"><label for="planOutfit">Сохранённый образ</label><select class="select" id="planOutfit" required><option value="">Сначала сохрани образ</option></select></div>
+              <div class="form-group full"><button class="btn btn-primary" type="submit">Добавить в план</button></div>
+            </div>
+            <p class="hint">Чтобы добавить комплект, сначала создай его в разделе «Образы» и сохрани.</p>
+          </form>
+          <div class="panel">
+            <div class="eyebrow">Расписание</div>
+            <h3 style="font-family:Georgia,serif;font-weight:500;font-size:25px;margin:6px 0 14px">Запланированные образы</h3>
+            <div id="plannerList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div><strong>Мой гардероб</strong><br>Больше сочетаний — меньше лишних покупок.</div>
+      <div>Твои вещи остаются в твоём браузере.<br>Добавляй, сочетай, сохраняй.</div>
+    </footer>
+  </div>
+
+  <!-- Add item modal -->
+  <div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="itemForm">
+      <div class="modal-head"><div><div class="eyebrow">Цифровой каталог</div><h3 id="modalTitle">Добавить вещь</h3></div><button type="button" class="close-modal" id="closeModal" aria-label="Закрыть">×</button></div>
+      <div class="form-grid">
+        <div class="form-group full"><label for="itemName">Название вещи</label><input class="field" id="itemName" required maxlength="60" placeholder="Например, белая рубашка"></div>
+        <div class="form-group"><label for="itemCategory">Категория</label><select class="select" id="itemCategory"><option>Верх</option><option>Низ</option><option>Платье</option><option>Верхняя одежда</option><option>Обувь</option><option>Аксессуары</option></select></div>
+        <div class="form-group"><label for="itemColor">Цвет</label><select class="select" id="itemColor"><option>Белый</option><option>Бежевый</option><option>Чёрный</option><option>Серый</option><option>Коричневый</option><option>Синий</option><option>Зелёный</option><option>Розовый</option><option>Красный</option><option>Другой</option></select></div>
+        <div class="form-group"><label for="itemSeason">Сезон</label><select class="select" id="itemSeason"><option>Всесезонная</option><option>Весна</option><option>Лето</option><option>Осень</option><option>Зима</option></select></div>
+        <div class="form-group"><label for="itemOccasion">Назначение</label><select class="select" id="itemOccasion"><option>Повседневное</option><option>Учёба / работа</option><option>Спорт</option><option>Вечернее</option><option>Особый случай</option></select></div>
+        <div class="form-group full"><label for="itemPhoto">Фотография (необязательно)</label><div class="file-box"><input id="itemPhoto" type="file" accept="image/*"><div class="hint">Фото будет уменьшено для хранения в браузере.</div></div></div>
+        <div class="form-group full" style="display:flex;flex-direction:row;justify-content:flex-end;gap:9px;margin-top:7px"><button type="button" class="btn btn-secondary" id="cancelModal">Отмена</button><button type="submit" class="btn btn-primary">Сохранить вещь</button></div>
+      </div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'myWardrobeAssistant_v1';
+    const CATEGORY_ICONS = {
+      'Верх': '👚', 'Низ': '👖', 'Платье': '👗', 'Верхняя одежда': '🧥', 'Обувь': '👟', 'Аксессуары': '👜'
+    };
+    const CATEGORIES = ['Верх', 'Низ', 'Платье', 'Верхняя одежда', 'Обувь', 'Аксессуары'];
+    let state = loadState();
+    let currentOutfit = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { items: [], outfits: [], plans: [] };
+        const parsed = JSON.parse(raw);
+        return { items: parsed.items || [], outfits: parsed.outfits || [], plans: parsed.plans || [] };
+      } catch (e) { return { items: [], outfits: [], plans: [] }; }
+    }
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+      catch (e) { toast('Не удалось сохранить данные. Удали несколько крупных фото и попробуй снова.'); return false; }
+    }
+    function id() { return (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2); }
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function toast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message; el.classList.add('show');
+      clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('show'), 2700);
+    }
+    function switchTab(tab) {
+      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === tab + 'Section'));
+      if (tab === 'planner') renderPlanner();
+      if (tab === 'outfits') renderSavedOutfits();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+    function updateStats() {
+      document.getElementById('statItems').textContent = state.items.length;
+      document.getElementById('statLooks').textContent = state.outfits.length;
+      const used = new Set(state.items.map(x => x.category));
+      document.getElementById('statCategories').textContent = `${used.size} / 6`;
+      document.getElementById('statPlans').textContent = state.plans.length;
+    }
+    function renderWardrobe() {
+      const holder = document.getElementById('wardrobeContent');
+      const query = (document.getElementById('searchItems')?.value || '').trim().toLowerCase();
+      const category = document.getElementById('filterCategory')?.value || 'all';
+      const items = state.items.filter(item => (category === 'all' || item.category === category) &&
+        `${item.name} ${item.color} ${item.season}`.toLowerCase().includes(query));
+      if (!state.items.length) {
+        holder.innerHTML = `<div class="panel empty"><div class="empty-art">♧</div><h3>Твой цифровой гардероб пока пуст</h3><p>Добавь несколько вещей, чтобы начать собирать сочетания. Или загрузи пример гардероба, чтобы посмотреть, как работает помощник.</p><button class="btn btn-primary" data-action="open-add">＋ Добавить первую вещь</button> <button class="btn btn-secondary" data-action="demo">Посмотреть пример</button></div>`;
+        return;
+      }
+      if (!items.length) {
+        holder.innerHTML = `<div class="panel empty"><div class="empty-art">⌕</div><h3>Ничего не найдено</h3><p>Попробуй изменить запрос или выбрать другую категорию.</p></div>`;
+        return;
+      }
+      holder.innerHTML = `<div class="wardrobe-grid">${items.map(item => `
+        <article class="item-card">
+          <div class="item-photo">
+            ${item.photo ? `<img src="${item.photo}" alt="${escapeHTML(item.name)}">` : `<div class="item-placeholder">${CATEGORY_ICONS[item.category] || '♧'}</div>`}
+            <span class="item-category">${escapeHTML(item.category)}</span>
+            <button class="delete-item" data-action="delete-item" data-id="${item.id}" title="Удалить вещь" aria-label="Удалить ${escapeHTML(item.name)}">×</button>
+          </div>
+          <div class="item-info"><div class="item-name">${escapeHTML(item.name)}</div><div class="item-meta"><span class="tag">${escapeHTML(item.color)}</span><span class="tag">${escapeHTML(item.season)}</span></div></div>
+        </article>`).join('')}</div>`;
+    }
+    function openModal() {
+      document.getElementById('itemForm').reset();
+      document.getElementById('itemModal').classList.add('show');
+      setTimeout(() => document.getElementById('itemName').focus(), 50);
+    }
+    function closeModal() { document.getElementById('itemModal').classList.remove('show'); }
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve('');
+        if (!file.type.startsWith('image/')) return reject(new Error('Выбери файл изображения.'));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Не удалось прочитать файл.'));
+        reader.onload = () => {
+          const image = new Image();
+          image.onerror = () => reject(new Error('Не удалось обработать изображение.'));
+          image.onload = () => {
+            const max = 760, scale = Math.min(1, max / Math.max(image.width, image.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(image.width * scale); canvas.height = Math.round(image.height * scale);
+            const ctx = canvas.getContext('2d'); ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', .76));
+          };
+          image.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    async function addItem(event) {
+      event.preventDefault();
+      const file = document.getElementById('itemPhoto').files[0];
+      let photo = '';
+      try { photo = await fileToDataURL(file); }
+      catch (e) { toast(e.message); return; }
+      const item = {
+        id: id(), name: document.getElementById('itemName').value.trim(),
+        category: document.getElementById('itemCategory').value,
+        color: document.getElementById('itemColor').value,
+        season: document.getElementById('itemSeason').value,
+        occasion: document.getElementById('itemOccasion').value,
+        photo, createdAt: Date.now()
+      };
+      if (!item.name) return;
+      state.items.unshift(item);
+      if (!persist()) { state.items.shift(); return; }
+      closeModal(); renderAll(); toast('Вещь добавлена в гардероб.');
+    }
+    function deleteItem(itemId) {
+      const item = state.items.find(x => x.id === itemId);
+      if (!item || !confirm(`Удалить «${item.name}» из гардероба?`)) return;
+      state.items = state.items.filter(x => x.id !== itemId);
+      state.outfits = state.outfits.filter(o => !o.itemIds.includes(itemId));
+      persist(); renderAll(); toast('Вещь удалена.');
+    }
+    function pick(list) { return list.length ? list[Math.floor(Math.random() * list.length)] : null; }
+    function generateOutfit() {
+      if (state.items.length < 2) { toast('Добавь хотя бы две вещи, чтобы собрать сочетание.'); switchTab('wardrobe'); return; }
+      const dresses = state.items.filter(x => x.category === 'Платье');
+      const tops = state.items.filter(x => x.category === 'Верх');
+      const bottoms = state.items.filter(x => x.category === 'Низ');
+      const shoes = state.items.filter(x => x.category === 'Обувь');
+      const outer = state.items.filter(x => x.category === 'Верхняя одежда');
+      const accessories = state.items.filter(x => x.category === 'Аксессуары');
+      let pieces = [];
+      const canDress = dresses.length && (Math.random() > .55 || !tops.length || !bottoms.length);
+      if (canDress) pieces.push(pick(dresses));
+      else {
+        if (tops.length) pieces.push(pick(tops));
+        if (bottoms.length) pieces.push(pick(bottoms));
+      }
+      if (shoes.length) pieces.push(pick(shoes));
+      if (outer.length && Math.random() > .35) pieces.push(pick(outer));
+      if (accessories.length && Math.random() > .3) pieces.push(pick(accessories));
+      pieces = pieces.filter(Boolean);
+      if (pieces.length < 2) { toast('Для полноценного сочетания добавь вещи из разных категорий.'); return; }
+      const unique = [...new Map(pieces.map(p => [p.id, p])).values()];
+      currentOutfit = { id: id(), name: `${document.getElementById('occasion').value} · образ`, occasion: document.getElementById('occasion').value, itemIds: unique.map(x => x.id), createdAt: Date.now() };
+      renderCurrentOutfit(unique);
+      document.getElementById('saveOutfitButton').disabled = false;
+      document.getElementById('outfitHint').textContent = `Подобрано ${unique.length} вещей. Можно сохранить комплект.`;
+    }
+    function renderCurrentOutfit(items) {
+      const stage = document.getElementById('outfitStage');
+      stage.innerHTML = `<div style="width:100%"><div class="eyebrow" style="margin:0 0 12px;text-align:center">ТВОЁ СОЧЕТАНИЕ · ${escapeHTML(currentOutfit.occasion)}</div><div class="outfit-items">${items.map(item => `<div class="outfit-piece">${item.photo ? `<img src="${item.photo}" alt="" style="width:65px;height:65px;border-radius:12px;object-fit:cover">` : `<span class="emoji">${CATEGORY_ICONS[item.category] || '♧'}</span>`}<strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.color)} · ${escapeHTML(item.category)}</small></div>`).join('')}</div></div>`;
+    }
+    function saveCurrentOutfit() {
+      if (!currentOutfit) return;
+      const exists = state.outfits.some(o => o.itemIds.join('|') === currentOutfit.itemIds.join('|'));
+      if (exists) { toast('Такой комплект уже сохранён.'); return; }
+      state.outfits.unshift(currentOutfit);
+      if (!persist()) { state.outfits.shift(); return; }
+      renderAll(); toast('Образ сохранён.');
+    }
+    function renderSavedOutfits() {
+      const holder = document.getElementById('savedOutfits');
+      if (!state.outfits.length) { holder.innerHTML = `<div class="empty" style="padding:28px 8px"><div class="empty-art">♡</div><h3>Пока нет сохранённых образов</h3><p>Собери комплект и нажми «Сохранить образ».</p></div>`; }
+      else {
+        holder.innerHTML = `<div class="saved-grid">${state.outfits.map(o => {
+          const its = o.itemIds.map(itemId => state.items.find(x => x.id === itemId)).filter(Boolean);
+          return `<div class="saved-look"><h4>${escapeHTML(o.name || 'Мой образ')}</h4><p>${its.map(x => escapeHTML(x.name)).join(' · ') || 'Состав обновлён'}</p><button class="small-btn" data-action="delete-outfit" data-id="${o.id}">Удалить</button></div>`;
+        }).join('')}</div>`;
+      }
+      const select = document.getElementById('planOutfit');
+      if (select) {
+        const current = select.value;
+        select.innerHTML = state.outfits.length ? state.outfits.map(o => `<option value="${o.id}">${escapeHTML(o.name || 'Мой образ')}</option>`).join('') : '<option value="">Сначала сохрани образ</option>';
+        if (state.outfits.some(o => o.id === current)) select.value = current;
+      }
+    }
+    function deleteOutfit(outfitId) {
+      state.outfits = state.outfits.filter(o => o.id !== outfitId);
+      state.plans = state.plans.filter(p => p.outfitId !== outfitId);
+      persist(); renderAll(); toast('Образ удалён.');
+    }
+    const companionCategories = {
+      'Верх': ['Низ','Обувь','Верхняя одежда','Аксессуары'],
+      'Низ': ['Верх','Обувь','Верхняя одежда','Аксессуары'],
+      'Платье': ['Обувь','Верхняя одежда','Аксессуары'],
+      'Верхняя одежда': ['Верх','Низ','Платье','Обувь'],
+      'Обувь': ['Верх','Низ','Платье'],
+      'Аксессуары': ['Верх','Низ','Платье','Верхняя одежда']
+    };
+    function colorGroup(color) {
+      const groups = {
+        'Белый':'neutral','Бежевый':'neutral','Чёрный':'neutral','Серый':'neutral','Коричневый':'earth',
+        'Зелёный':'earth','Синий':'cool','Розовый':'warm','Красный':'warm','Другой':'other'
+      };
+      return groups[color] || 'other';
+    }
+    function checkPurchase(event) {
+      event.preventDefault();
+      const name = document.getElementById('purchaseName').value.trim();
+      const category = document.getElementById('purchaseCategory').value;
+      const color = document.getElementById('purchaseColor').value;
+      const season = document.getElementById('purchaseSeason').value;
+      const related = state.items.filter(item => companionCategories[category].includes(item.category));
+      const seasonMatches = related.filter(item => item.season === 'Всесезонная' || season === 'Всесезонная' || item.season === season);
+      const colorMatches = related.filter(item => colorGroup(item.color) === colorGroup(color) || colorGroup(item.color) === 'neutral' || colorGroup(color) === 'neutral');
+      const compatible = related.filter(item => seasonMatches.includes(item) || colorMatches.includes(item));
+      const score = Math.min(100, Math.round((compatible.length / Math.max(3, related.length || 3)) * 55 + (seasonMatches.length ? 20 : 0) + (colorMatches.length ? 25 : 0)));
+      const level = compatible.length >= 5 ? 'Хороший потенциал сочетаний' : compatible.length >= 2 ? 'Есть несколько вариантов' : 'Пока мало готовых сочетаний';
+      const result = document.getElementById('compatResult');
+      document.getElementById('compatPlaceholder').classList.add('hidden');
+      result.classList.add('show');
+      result.innerHTML = `<div style="display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap"><div><div class="eyebrow">Результат проверки · ${escapeHTML(name)}</div><h3 style="margin:5px 0;font-family:Georgia,serif;font-weight:500;font-size:23px">${level}</h3><div class="hint">${escapeHTML(category)} · ${escapeHTML(color)} · ${escapeHTML(season)}</div></div><div style="text-align:right"><div class="compat-score">${score}%</div><div class="hint">условная совместимость</div></div></div><p style="font-size:12px;color:#625b4b;margin:14px 0 6px">Найдено подходящих вещей: <strong>${compatible.length}</strong>. ${compatible.length ? 'Попробуй сочетать новую вещь с этими предметами:' : 'Добавь больше вещей в каталог, чтобы получить более точную подборку.'}</p><div class="match-list">${compatible.slice(0,8).map(item => `<div class="match-row"><span>${CATEGORY_ICONS[item.category] || '♧'}</span><div><strong>${escapeHTML(item.name)}</strong><br><small>${escapeHTML(item.category)} · ${escapeHTML(item.color)}</small></div></div>`).join('')}</div><div class="hint" style="margin-top:12px">Оценка рассчитывается по категориям, сезону и укрупнённой цветовой группе. Перед покупкой оцени посадку, качество и личный комфорт.</div>`;
+    }
+    function renderPlanner() {
+      const holder = document.getElementById('plannerList');
+      if (!state.plans.length) { holder.innerHTML = `<div class="empty" style="padding:28px 8px"><div class="empty-art">▤</div><h3>План пока пуст</h3><p>Сохрани образ и добавь его на нужную дату.</p></div>`; return; }
+      const sorted = [...state.plans].sort((a,b) => a.date.localeCompare(b.date));
+      holder.innerHTML = `<div class="planner-list">${sorted.map(p => {
+        const outfit = state.outfits.find(o => o.id === p.outfitId);
+        return `<div class="plan-row"><div class="plan-date">${formatDate(p.date)}</div><div class="plan-name">${escapeHTML(outfit?.name || 'Образ удалён')}</div><button class="small-btn" data-action="delete-plan" data-id="${p.id}">Убрать</button></div>`;
+      }).join('')}</div>`;
+    }
+    function formatDate(value) {
+      const date = new Date(value + 'T12:00:00');
+      return new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', weekday:'short'}).format(date);
+    }
+    function addPlan(event) {
+      event.preventDefault();
+      const date = document.getElementById('planDate').value;
+      const outfitId = document.getElementById('planOutfit').value;
+      if (!date || !outfitId) { toast('Выбери дату и сохранённый образ.'); return; }
+      state.plans.push({id:id(), date, outfitId});
+      if (!persist()) { state.plans.pop(); return; }
+      renderPlanner(); updateStats(); toast('Образ добавлен в план.');
+    }
+    function loadDemo() {
+      if (state.items.length && !confirm('Добавить примерные вещи к уже существующему гардеробу?')) return;
+      const demo = [
+        ['Белая базовая рубашка','Верх','Белый','Всесезонная','Повседневное'],
+        ['Оливковый свитер','Верх','Зелёный','Осень','Повседневное'],
+        ['Чёрные прямые брюки','Низ','Чёрный','Всесезонная','Учёба / работа'],
+        ['Синие джинсы','Низ','Синий','Всесезонная','Повседневное'],
+        ['Бежевый жакет','Верхняя одежда','Бежевый','Весна','Учёба / работа'],
+        ['Белые кеды','Обувь','Белый','Всесезонная','Повседневное'],
+        ['Коричневая сумка','Аксессуары','Коричневый','Всесезонная','Повседневное'],
+        ['Чёрное платье','Платье','Чёрный','Всесезонная','Вечернее'],
+        ['Бежевый кардиган','Верх','Бежевый','Осень','Повседневное']
+      ].map(([name,category,color,season,occasion]) => ({id:id(), name, category, color, season, occasion, photo:'', createdAt:Date.now()}));
+      state.items = [...demo, ...state.items];
+      if (!persist()) { state.items = state.items.filter(x => !demo.some(d => d.id === x.id)); return; }
+      renderAll(); toast('Пример гардероба добавлен. Его можно изменить или удалить.');
+    }
+    function renderAll() { renderWardrobe(); renderSavedOutfits(); renderPlanner(); updateStats(); }
+
+    // Navigation and controls
+    document.querySelectorAll('.nav button').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('heroAdd').addEventListener('click', openModal);
+    document.getElementById('addItemButton').addEventListener('click', openModal);
+    document.getElementById('heroOutfit').addEventListener('click', () => { switchTab('outfits'); generateOutfit(); });
+    document.getElementById('generateOutfitTop').addEventListener('click', generateOutfit);
+    document.getElementById('generateOutfitEmpty').addEventListener('click', generateOutfit);
+    document.getElementById('saveOutfitButton').addEventListener('click', saveCurrentOutfit);
+    document.getElementById('demoButton').addEventListener('click', loadDemo);
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('cancelModal').addEventListener('click', closeModal);
+    document.getElementById('itemModal').addEventListener('click', e => { if (e.target.id === 'itemModal') closeModal(); });
+    document.getElementById('itemForm').addEventListener('submit', addItem);
+    document.getElementById('searchItems').addEventListener('input', renderWardrobe);
+    document.getElementById('filterCategory').addEventListener('change', renderWardrobe);
+    document.getElementById('purchaseForm').addEventListener('submit', checkPurchase);
+    document.getElementById('plannerForm').addEventListener('submit', addPlan);
+    document.getElementById('planDate').value = new Date().toISOString().slice(0,10);
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === 'open-add') openModal();
+      if (action === 'demo') loadDemo();
+      if (action === 'delete-item') deleteItem(btn.dataset.id);
+      if (action === 'delete-outfit') deleteOutfit(btn.dataset.id);
+      if (action === 'delete-plan') {
+        state.plans = state.plans.filter(p => p.id !== btn.dataset.id);
+        persist(); renderPlanner(); updateStats(); toast('Запись удалена из плана.');
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
